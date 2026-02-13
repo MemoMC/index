@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para ti ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e0,#ffeef2);
+  font-family: 'Segoe UI', sans-serif;
+  overflow:hidden;
+}
+
+/* corazones */
+.heart{
+  position:absolute;
+  color:rgba(255,0,90,0.6);
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* sobre */
+.envelope{
+  position:relative;
+  width:320px;
+  height:200px;
+  cursor:pointer;
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff4d6d;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: 1s;
+  z-index:2;
+}
+
+.body{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff758f;
+  border-radius:0 0 12px 12px;
+}
+
+.letter{
+  position:absolute;
+  width:90%;
+  height:180px;
+  background:white;
+  left:5%;
+  top:10px;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  transform:translateY(40px);
+  transition:1s;
+  opacity:0;
+}
+
+.envelope.open .flap{
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter{
+  transform:translateY(-120px);
+  opacity:1;
+}
+
+h2{
+  color:#ff2e63;
+}
+
+button{
+  margin:8px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff2e63;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+}
+
+#respuesta{
+  margin-top:10px;
+  color:#ff2e63;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" id="sobre">
+  <div class="flap"></div>
+  <div class="body"></div>
+
+  <div class="letter">
+      <h2>¿Quieres ser mi San Valentín? 💌</h2>
+      <button id="yes">SI</button>
+      <button id="no">NO</button>
+      <div id="respuesta"></div>
+  </div>
+</div>
+
+<script>
+// abrir sobre
+const sobre = document.getElementById("sobre");
+sobre.addEventListener("click", ()=>{
+  sobre.classList.add("open");
+});
+
+// corazones flotantes
+function crearCorazon(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(crearCorazon,300);
+
+// botón NO huye
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover", mover);
+
+function mover(){
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-50);
+  noBtn.style.position="absolute";
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+// botón SI
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("respuesta").innerHTML=
+  "💖 sabía que dirías que sí, te amo 💖";
+}
+</script>
+
+</body>
+</html>
