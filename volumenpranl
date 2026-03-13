@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Volume Simulator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f2f2f2;
+}
+
+h1{
+    margin-top:30px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:40px;
+}
+
+.box{
+    width:300px;
+    height:300px;
+    border:2px dashed #bbb;
+    border-radius:15px;
+    position:relative;
+    background:white;
+}
+
+.small{
+    width:150px;
+    height:150px;
+}
+
+.icon{
+    font-size:40px;
+    cursor:grab;
+    user-select:none;
+}
+
+#bigBox{
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    padding:10px;
+    gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Adjust Volume</h1>
+<h2 id="volume">0%</h2>
+
+<div class="container">
+
+    <div id="bigBox" class="box"></div>
+
+    <div id="spawnBox" class="box small"></div>
+
+</div>
+
+<script>
+
+let volume = 0
+const maxVolume = 100
+
+const spawnBox = document.getElementById("spawnBox")
+const bigBox = document.getElementById("bigBox")
+const volumeText = document.getElementById("volume")
+
+function createIcon(){
+
+    const icon = document.createElement("div")
+    icon.className = "icon"
+    icon.innerHTML = "🔊"
+    icon.draggable = true
+
+    icon.addEventListener("dragstart", (e)=>{
+        e.dataTransfer.setData("text/plain","volume")
+    })
+
+    spawnBox.innerHTML=""
+    spawnBox.appendChild(icon)
+}
+
+createIcon()
+
+bigBox.addEventListener("dragover", (e)=>{
+    e.preventDefault()
+})
+
+bigBox.addEventListener("drop", ()=>{
+
+    if(volume < maxVolume){
+        volume++
+        volumeText.innerText = volume + "%"
+    }
+
+    const newIcon = document.createElement("div")
+    newIcon.className="icon"
+    newIcon.innerHTML="🔊"
+
+    bigBox.appendChild(newIcon)
+
+    createIcon()
+})
+
+</script>
+
+</body>
+</html>
